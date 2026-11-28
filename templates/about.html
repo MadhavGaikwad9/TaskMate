@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}About project{% endblock %}
+{% block breadcrumb %}About project{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">A LITTLE ABOUT US</p><h1>Meet TaskMate</h1><p class="subtitle">A calmer way to keep track of the work that moves you forward.</p></div>
+<section class="panel about-hero">
+    <div class="about-art"><div class="art-card art-card-back">✓</div><div class="art-card art-card-front"><span class="art-kicker">THIS WEEK</span><strong>Small steps.<br>Big progress.</strong><span class="art-checks">✓ &nbsp; Plan your work<br>✓ &nbsp; Meet your deadlines</span></div><span class="art-sparkle sparkle-one">✦</span><span class="art-sparkle sparkle-two">✳</span></div>
+    <div class="about-copy"><p class="eyebrow">THE PROJECT</p><h2>Less deadline stress,<br>more room to learn.</h2><p>TaskMate is a simple student assignment and deadline tracker created to make academic planning feel manageable. Organize coursework by subject, keep an eye on upcoming due dates, and celebrate completed work in one friendly dashboard.</p><p>Assignments are stored locally in a SQLite database, so your list is still there the next time you run the app.</p></div>
+</section>
+<section class="technology-section"><div class="panel-heading"><div><p class="eyebrow">BUILT TO BE SIMPLE</p><h2>What powers TaskMate</h2></div></div><div class="tech-grid"><article class="tech-card"><span class="tech-mark tech-python">Py</span><h3>Python + Flask</h3><p>A clear, lightweight backend for pages and assignment actions.</p></article><article class="tech-card"><span class="tech-mark tech-sqlite">▦</span><h3>SQLite</h3><p>A local database keeps your coursework saved between sessions.</p></article><article class="tech-card"><span class="tech-mark tech-web">&lt;/&gt;</span><h3>HTML, CSS + JS</h3><p>Responsive pages with small, helpful browser interactions.</p></article></div></section>
+{% endblock %}

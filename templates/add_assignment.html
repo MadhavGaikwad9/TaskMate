@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Add assignment{% endblock %}
+{% block breadcrumb %}Add assignment{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">MAKE A PLAN</p><h1>Add an assignment</h1><p class="subtitle">Capture the details now, and let TaskMate help you stay on track.</p></div>
+<section class="panel form-panel">
+    <div class="form-intro"><div class="form-icon">＋</div><div><h2>Assignment details</h2><p>Fields marked with <span class="required-mark">*</span> are required.</p></div></div>
+    <form method="post" class="assignment-form">
+        <label class="form-field">Assignment title <span class="required-mark">*</span><input type="text" name="title" maxlength="120" placeholder="e.g. Research paper draft" value="{{ request.form.get('title', '') }}" required></label>
+        <label class="form-field">Subject name <span class="required-mark">*</span><input type="text" name="subject" maxlength="80" placeholder="e.g. Biology" value="{{ request.form.get('subject', '') }}" required></label>
+        <label class="form-field full-field">Description <span class="optional-label">Optional</span><textarea name="description" rows="4" placeholder="Add notes or instructions for this assignment…">{{ request.form.get('description', '') }}</textarea></label>
+        <label class="form-field">Due date <span class="required-mark">*</span><input type="date" name="due_date" value="{{ request.form.get('due_date', '') }}" required></label>
+        <label class="form-field">Priority <span class="required-mark">*</span><select name="priority" required><option value="" disabled {% if not request.form.get('priority') %}selected{% endif %}>Choose a priority</option>{% for item in priorities %}<option value="{{ item }}" {% if request.form.get('priority') == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+        <div class="form-actions full-field"><a class="button button-quiet" href="{{ url_for('assignments') }}">Cancel</a><button class="button button-primary" type="submit">Save assignment <span>→</span></button></div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}All assignments{% endblock %}
+{% block breadcrumb %}All assignments{% endblock %}
+{% block content %}
+<div class="page-heading heading-row">
+    <div><p class="eyebrow">YOUR COURSEWORK</p><h1>All assignments</h1><p class="subtitle">Keep everything in one place and find what you need quickly.</p></div>
+    <a class="button button-primary" href="{{ url_for('add_assignment') }}">＋ Add assignment</a>
+</div>
+
+<section class="panel filters-panel">
+    <form class="filter-form" method="get" action="{{ url_for('assignments') }}">
+        <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ filters.q }}" placeholder="Search by title…" aria-label="Search assignments by title"></label>
+        <select name="subject" aria-label="Filter by subject"><option value="">All subjects</option>{% for item in subjects %}<option value="{{ item }}" {% if filters.subject == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+        <select name="status" aria-label="Filter by status"><option value="">All statuses</option>{% for item in ['Pending', 'Overdue', 'Completed'] %}<option value="{{ item }}" {% if filters.status == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+        <select name="priority" aria-label="Filter by priority"><option value="">All priorities</option>{% for item in priorities %}<option value="{{ item }}" {% if filters.priority == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+        <button class="button button-secondary filter-button" type="submit">Filter</button>
+        {% if filters.q or filters.subject or filters.status or filters.priority %}<a class="clear-filters" href="{{ url_for('assignments') }}">Clear</a>{% endif %}
+    </form>
+</section>
+
+<section class="panel assignments-panel">
+    <div class="panel-heading list-heading"><div><p class="eyebrow">YOUR LIST</p><h2>{{ assignments|length }} assignment{% if assignments|length != 1 %}s{% endif %}</h2></div></div>
+    {% if assignments %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>ASSIGNMENT</th><th>SUBJECT</th><th>DUE DATE</th><th>PRIORITY</th><th>STATUS</th><th class="actions-heading">ACTIONS</th></tr></thead>
+            <tbody>
+            {% for assignment in assignments %}
+            <tr>
+                <td data-label="Assignment"><div class="table-title">{{ assignment.title }}</div>{% if assignment.description %}<div class="table-description">{{ assignment.description }}</div>{% endif %}</td>
+                <td data-label="Subject"><span class="subject-pill">{{ assignment.subject }}</span></td>
+                <td data-label="Due date">{{ assignment.due_date }}</td>
+                <td data-label="Priority"><span class="priority priority-{{ assignment.priority|lower }}">{{ assignment.priority }}</span></td>
+                <td data-label="Status"><span class="status status-{{ assignment.display_status|lower }}">{{ assignment.display_status }}</span></td>
+                <td data-label="Actions"><div class="row-actions">
+                    <a class="action-link" href="{{ url_for('edit_assignment', assignment_id=assignment.id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('update_status', assignment_id=assignment.id) }}">
+                        <input type="hidden" name="status" value="{{ 'Pending' if assignment.status == 'Completed' else 'Completed' }}">
+                        <button class="action-link" type="submit">{{ 'Reopen' if assignment.status == 'Completed' else 'Complete' }}</button>
+                    </form>
+                    <form method="post" action="{{ url_for('delete_assignment', assignment_id=assignment.id) }}" data-confirm="Delete this assignment? This cannot be undone.">
+                        <button class="action-link action-danger" type="submit">Delete</button>
+                    </form>
+                </div></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><div class="empty-icon">⌕</div><h3>No assignments found</h3><p>Try changing your filters or add a new assignment.</p><a class="button button-secondary" href="{{ url_for('add_assignment') }}">＋ Add assignment</a></div>
+    {% endif %}
+</section>
+{% endblock %}

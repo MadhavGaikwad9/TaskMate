@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ff">
+    <title>{% block title %}TaskMate{% endblock %} · TaskMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">T</span>
+                <span>TaskMate<small>STUDENT PLANNER</small></span>
+            </a>
+            <div class="nav-caption">WORKSPACE</div>
+            <nav class="navigation" aria-label="Main navigation">
+                <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link {% if request.endpoint == 'assignments' %}active{% endif %}" href="{{ url_for('assignments') }}"><span class="nav-icon">▤</span>All assignments</a>
+                <a class="nav-link {% if request.endpoint in ['add_assignment', 'edit_assignment'] %}active{% endif %}" href="{{ url_for('add_assignment') }}"><span class="nav-icon">＋</span>Add assignment</a>
+                <a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}"><span class="nav-icon">ⓘ</span>About project</a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="note-icon">✦</span>
+                <strong>One task at a time.</strong>
+                <p>Stay organized, meet your deadlines, and make room for what matters.</p>
+            </div>
+            <div class="sidebar-footer">A little progress adds up.</div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="breadcrumb">Workspace <span>/</span> {% block breadcrumb %}Dashboard{% endblock %}</div>
+                <a class="topbar-cta" href="{{ url_for('add_assignment') }}">＋ <span>New assignment</span></a>
+            </header>
+            <section class="page-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-stack" aria-live="polite">
+                            {% for category, message in messages %}
+                                <div class="flash flash-{{ category }}">{{ message }}<button type="button" class="flash-close" aria-label="Dismiss message">×</button></div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </section>
+            <footer class="mobile-footer">TaskMate · Your studies, in good hands.</footer>
+        </main>
+    </div>
+</body>
+</html>
